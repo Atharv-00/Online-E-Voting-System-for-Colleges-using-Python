@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College E voting System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #141E30, #243B55);
+            color: white;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            border-radius: 20px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        input, button {
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            margin: 5px 0;
+        }
+
+        input {
+            width: 100%;
+        }
+
+        button {
+            background: #00c6ff;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: #0072ff;
+            transform: scale(1.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .status-active { color: #00ff88; font-weight: bold; }
+        .status-notstarted { color: orange; font-weight: bold; }
+        .status-ended { color: #ff4d4d; font-weight: bold; }
+
+        .center {
+            text-align: center;
+        }
+
+        .flash {
+    padding: 15px 25px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    font-weight: 600;
+    animation: fadeIn 0.5s ease;
+}
+
+.flash.success {
+    background: #00c853;
+}
+
+.flash.error {
+    background: #ff4d4d;
+}
+
+#flash-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    width: 300px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <h3>🗳 Election Portal</h3>
+    <div>
+        <a href="/">Home</a>
+        <a href="/result">Result</a>
+    </div>
+</div>
+
+<div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div id="flash-container">
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">
+            {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+    {% if schedule %}
+    <div class="card center">
+        <h4>⏳ Election Timer</h4>
+        <p id="countdown"></p>
+    </div>
+
+    <script>
+        const votingStatus = "{{ voting_status }}";
+        let targetTime;
+
+        if (votingStatus === "Active") {
+            targetTime = new Date("{{ schedule.end_datetime.strftime('%Y-%m-%d %H:%M:%S') }}").getTime();
+        } else if (votingStatus === "Not Started") {
+            targetTime = new Date("{{ schedule.start_datetime.strftime('%Y-%m-%d %H:%M:%S') }}").getTime();
+        }
+
+        if (votingStatus === "Ended") {
+            document.getElementById("countdown").innerHTML = "🔴 Voting has ended";
+        } else {
+            const timer = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = targetTime - now;
+
+                if (distance <= 0) {
+                    clearInterval(timer);
+                    location.reload();
+                }
+
+                const hours = Math.floor(distance / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById("countdown").innerHTML =
+                    hours + "h " + minutes + "m " + seconds + "s";
+            }, 1000);
+        }
+    </script>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+</div>
+
+</body>
+</html>

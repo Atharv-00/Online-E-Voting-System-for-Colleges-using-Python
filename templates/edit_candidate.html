@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card p-4 col-md-6 mx-auto">
+    <h3>Edit Candidate</h3>
+
+    <form method="POST">
+        <div class="mb-3">
+            <label>Name</label>
+            <input type="text" 
+                   name="name" 
+                   class="form-control"
+                   value="{{ candidate.name }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Department</label>
+            <input type="text" 
+                   name="department" 
+                   class="form-control"
+                   value="{{ candidate.department }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Position</label>
+            <input type="text" 
+                   name="position" 
+                   class="form-control"
+                   value="{{ candidate.position }}" required>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Update Candidate
+        </button>
+
+        <a href="/admin_dashboard" class="btn btn-secondary">
+            Cancel
+        </a>
+    </form>
+</div>
+
+{% endblock %}

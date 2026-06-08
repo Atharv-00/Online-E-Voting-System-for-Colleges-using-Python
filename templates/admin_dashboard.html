@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div style="text-align:right; margin-top:20px;">
+    <a href="/admin_logout" style="color:white;">Logout</a>
+</div>
+
+<h2 style="margin-bottom:25px;">📊 Admin Control Panel</h2>
+
+<!-- STATUS BADGE -->
+<div class="card center">
+    {% if voting_status == "Active" %}
+        <h3 class="status-active">🟢 Voting ACTIVE</h3>
+    {% elif voting_status == "Not Started" %}
+        <h3 class="status-notstarted">🟡 Voting NOT STARTED</h3>
+    {% elif voting_status == "Ended" %}
+        <h3 class="status-ended">🔴 Voting ENDED</h3>
+    {% else %}
+        <h3>⚪ Voting NOT SCHEDULED</h3>
+    {% endif %}
+</div>
+
+{% if schedule %}
+<div class="card">
+    <h4>📅 Current Schedule</h4>
+    <p><strong>Start:</strong> {{ schedule.start_datetime.strftime('%d %B %Y %I:%M %p') }}</p>
+    <p><strong>End:</strong> {{ schedule.end_datetime.strftime('%d %B %Y %I:%M %p') }}</p>
+    <p><strong>Result:</strong> {{ schedule.result_datetime.strftime('%d %B %Y %I:%M %p') }}</p>
+</div>
+{% endif %}
+
+<!-- STATS CARDS -->
+<div style="display:flex; gap:20px; flex-wrap:wrap; margin-bottom:30px;">
+
+    <div class="card" style="flex:1;">
+        <h4>Total Candidates</h4>
+        <h2>{{ candidates|length }}</h2>
+    </div>
+
+    <div class="card" style="flex:1;">
+        <h4>Students Voted</h4>
+        <h2>{{ voted_count }}</h2>
+    </div>
+
+    <div class="card" style="flex:1;">
+        <h4>Total Votes Cast</h4>
+        <h2>
+            {% set total = 0 %}
+            {% for c in candidates %}
+                {% set total = total + c.votes %}
+            {% endfor %}
+            {{ total }}
+        </h2>
+    </div>
+
+</div>
+
+<!-- ADD CANDIDATE -->
+ 
+<div class="card">
+    <h3>Add Candidate</h3>
+    <form method="POST" action="/add_candidate">
+        <input name="name" placeholder="Candidate Name" required>
+        <input name="department" placeholder="Department" required>
+        <input name="position" placeholder="Position" required>
+        <button>Add Candidate</button>
+    </form>
+</div>
+
+<!-- SET / UPDATE SCHEDULE -->
+<div class="card">
+    <h3>{% if schedule %}Update Voting Schedule{% else %}Set Voting Schedule{% endif %}</h3>
+    <form method="POST" action="/set_schedule">
+        <label>Start</label>
+        <input type="datetime-local" name="start_datetime"
+               value="{{ schedule.start_datetime.strftime('%Y-%m-%dT%H:%M') if schedule else '' }}" required>
+
+        <label>End</label>
+        <input type="datetime-local" name="end_datetime"
+               value="{{ schedule.end_datetime.strftime('%Y-%m-%dT%H:%M') if schedule else '' }}" required>
+
+        <label>Result</label>
+        <input type="datetime-local" name="result_datetime"
+               value="{{ schedule.result_datetime.strftime('%Y-%m-%dT%H:%M') if schedule else '' }}" required>
+
+        <button style="background:#4CAF50; color:white;">
+            {% if schedule %}Update Schedule{% else %}Save Schedule{% endif %}
+        </button>
+    </form>
+</div>
+
+<!-- CANDIDATES LIST -->
+<div class="card">
+    <h3>All Candidates</h3>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Position</th>
+            <th>Votes</th>
+        </tr>
+        {% for c in candidates %}
+        <tr>
+            <td>{{ c.name }}</td>
+            <td>{{ c.department }}</td>
+            <td>{{ c.position }}</td>
+            <td>{{ c.votes }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<!-- VOTED STUDENTS -->
+<div class="card">
+    <h3>🗳 Students Who Voted ({{ voted_count }})</h3>
+
+    {% if voted_voters %}
+        <table>
+            <tr>
+                <th>Roll Number</th>
+                <th>Department</th>
+            </tr>
+            {% for voter in voted_voters %}
+            <tr>
+                <td>{{ voter.roll_no }}</td>
+                <td>{{ voter.department }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No students have voted yet.</p>
+    {% endif %}
+</div>
+
+<!-- RESTART BUTTON -->
+<div class="card center">
+    <form action="/restart_election" method="POST"
+          onsubmit="return confirm('Are you sure you want to restart the election?');">
+        <button style="background:#ff4d4d;">
+            🔄 Restart Election
+        </button>
+    </form>
+</div>
+
+<!-- STOP ELECTION BUTTON -->
+{% if voting_status == "Active" %}
+<div class="card center" style="margin-top:15px;">
+    <form method="POST" action="/stop_election"
+          onsubmit="return confirm('Are you sure you want to stop the election?');">
+        <button type="submit" style="background:#ff4d4d; color:white;">🛑 Stop Election</button>
+    </form>
+</div>
+{% endif %}
+
+{% endblock %}

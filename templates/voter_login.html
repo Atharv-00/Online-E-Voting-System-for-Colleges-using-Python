@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div style="display:flex; justify-content:center; align-items:center; min-height:70vh;">
+
+    <div class="card" style="width:420px; text-align:center;">
+
+        <h2 style="margin-bottom:10px;">👨‍🎓 Voter Login</h2>
+        <p style="opacity:0.7; margin-bottom:25px;">
+            Enter your credentials to cast your vote
+        </p>
+
+        {% if message %}
+        <div style="color:#ff4d4d; margin-bottom:15px;">
+            ⚠ {{ message }}
+        </div>
+        {% endif %}
+
+        <form method="POST">
+
+            <input type="text"
+                   name="roll_no"
+                   placeholder="Roll Number"
+                   required>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Password"
+                   required>
+
+            <button style="width:100%; margin-top:15px; background:#00c853;">
+                🗳 Login & Vote
+            </button>
+
+        </form>
+
+        <p style="margin-top:20px; opacity:0.6;">
+            Use your college roll number and password
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

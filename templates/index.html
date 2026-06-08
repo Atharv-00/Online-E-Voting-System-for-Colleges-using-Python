@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero-section">
+    <div class="overlay"></div>
+
+    <div class="hero-content text-center">
+        <h1 class="hero-title">Online Voting System</h1>
+        <p class="hero-subtitle">Secure • Transparent • Fast</p>
+
+        <div class="mt-4">
+            <a href="/voter_login" class="btn btn-lg btn-light me-3">
+                <i class="fa-solid fa-user"></i> Voter Login
+            </a>
+
+            <a href="/admin_login" class="btn btn-lg btn-outline-light">
+                <i class="fa-solid fa-user-shield"></i> Admin Login
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

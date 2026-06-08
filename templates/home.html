@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card center" style="padding:50px 30px;">
+    
+    <h1 style="font-size:40px; margin-bottom:10px;">
+        🗳 College E-Voting System
+    </h1>
+
+    <p style="opacity:0.8; font-size:18px; margin-bottom:30px;">
+        Secure • Transparent • Digital Election Platform
+    </p>
+
+    <div style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap;">
+
+        <a href="/voter_login">
+            <button style="padding:15px 30px; font-size:16px;">
+                👨‍🎓 Voter Login
+            </button>
+        </a>
+
+        <a href="/admin_login">
+            <button style="padding:15px 30px; font-size:16px; background:#ff7b00;">
+                👨‍💼 Admin Login
+            </button>
+        </a>
+
+        <a href="/result">
+            <button style="padding:15px 30px; font-size:16px; background:#28a745;">
+                📊 View Results
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+<div class="card center">
+    <h3>Secure and Time saving </h3>
+</div>
+
+{% endblock %}

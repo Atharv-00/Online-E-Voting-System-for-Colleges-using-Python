@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 style="margin-bottom:25px;">🗳 Cast Your Vote</h2>
+
+{% if message %}
+<div class="card center" style="color:#ff4d4d;">
+    {{ message }}
+</div>
+{% endif %}
+
+{% if success %}
+<div class="card center" style="color:#00ff88;">
+    <h3>{{ success }}</h3>
+</div>
+{% endif %}
+
+{% if candidates %}
+<form method="POST">
+
+    <div style="display:flex; flex-wrap:wrap; gap:20px;">
+
+        {% for candidate in candidates %}
+        <label style="flex:1; min-width:250px; cursor:pointer;">
+            <input type="radio" name="candidate"
+                   value="{{ candidate.id }}"
+                   style="display:none;"
+                   required>
+
+            <div class="card candidate-card"
+                 style="text-align:center; transition:0.3s;">
+                 
+                <h3>{{ candidate.name }}</h3>
+                <p style="opacity:0.7;">{{ candidate.department }}</p>
+                <p style="font-weight:bold;">{{ candidate.position }}</p>
+            </div>
+        </label>
+        {% endfor %}
+
+    </div>
+
+    <div style="text-align:center; margin-top:30px;">
+        <button style="padding:15px 40px; font-size:18px; background:#00c853;">
+            ✅ Submit Vote
+        </button>
+    </div>
+
+</form>
+
+<script>
+    const cards = document.querySelectorAll('.candidate-card');
+    const radios = document.querySelectorAll('input[type="radio"]');
+
+    radios.forEach((radio, index) => {
+        radio.addEventListener('change', () => {
+            cards.forEach(card => card.style.border = "none");
+            cards[index].style.border = "2px solid #00ff88";
+        });
+    });
+</script>
+
+{% endif %}
+
+{% endblock %}
